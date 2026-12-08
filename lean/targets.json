@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-205744-E8F0-kimberling-moses-conjecture-6-a-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that the first sequence $a$ has the printed initial terms\n\n$$a_0=2,\\qquad a_i=ih(k+1)+i+3\\quad(1\\le i\\le k).$$\n\nIt satisfies the following recurrence at every index for which all subscripts are defined.\n\n$$a_n=a_{n-1}+a_{n-k-1}-a_{n-k-2}\\qquad(n\\ge k+2).$$\n\nThe printed list ends at $a_k$. The defining complementary equation determines $a_{k+1}$.",
+          "title": "Kimberling–Moses Conjecture 6 on the recurrence for the first complementary sequence",
+          "value": "The recurrence gives a uniform linear rule for the first sequence in this family of complementary equations with advanced subscripts. It determines all later gaps from one period of k + 1 gaps."
+        },
+        "zh": {
+          "statement": "证明第一条序列 $a$ 具有论文所列初值。\n\n$$a_0=2,\\qquad a_i=ih(k+1)+i+3\\quad(1\\le i\\le k).$$\n\n在两侧下标均有定义的每个位置，序列 $a$ 满足下式。\n\n$$a_n=a_{n-1}+a_{n-k-1}-a_{n-k-2}\\qquad(n\\ge k+2).$$\n\n论文只列到 $a_k$。$a_{k+1}$ 由定义互补序列的等式确定。",
+          "title": "Kimberling–Moses 猜想 6 中第一条互补序列的递推",
+          "value": "递推为这族含超前下标的互补方程给出统一的第一条序列线性规律。第一条序列的相邻差以 $k+1$ 为周期，后续各差值由一个周期确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "§3, Conjecture 6, printed p. 8, the displayed recurrence and initial terms for a.",
+        "path": "README.md",
+        "prior_credit": "Kimberling and Moses posed the recurrence and printed seeds for general h,k. Their Theorem 3 and Corollary 5 prove the h = k = 2 case. Bogdanov's 2019 answer gives the explicit first sequence in that case. TrureTuring later formalized the offset-zero construction at h = k = 2 as part of its proofs of Conjectures 14–16. A full Lean proof for general h,k accompanies this submission.",
+        "revision": "282dda613a26632cd3089eebe3a4192362ac0d6e",
+        "sha256": "49b6e8378c69bcdf17d7ef46312a8de09bec9775c53208a2951dda8557433fd9"
+      },
+      "state": "preparing",
+      "target_digest": "05295113cc61ef090ccb62c7a2ad9a666fde25a9c057dee3a5ca5183fb3b30bd"
+    }
+  }
 }
