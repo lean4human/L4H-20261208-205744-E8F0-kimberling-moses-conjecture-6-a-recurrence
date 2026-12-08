@@ -24,6 +24,30 @@
           "value": "递推为这族含超前下标的互补方程给出统一的第一条序列线性规律。第一条序列的相邻差以 $k+1$ 为周期，后续各差值由一个周期确定。"
         }
       },
+      "review": {
+        "boundary_cases": "The index k+2 is the first at which the printed recurrence has four defined terms. The unlisted seed a_(k+1) is derived from complementarity. Theorem 3 and Corollary 5 give the h=k=2 specialization.",
+        "correspondence": {
+          "conclusion": "The initial terms a₀=2 and aᵢ=ih(k+1)+i+3 for 1≤i≤k accompany the recurrence aₙ=aₙ₋₁+aₙ₋ₖ₋₁−aₙ₋ₖ₋₂ for n≥k+2.",
+          "correspondence": "The algebraic rewrite at n+k+2 loses no defined index and avoids truncated natural subtraction. The seed formula interpolates exactly the displayed list.",
+          "definitions": "Section 1 specifies increasing enumerations of complementary positive-integer subsets with zero-based indices. Solution expresses their positive values, strict orders, disjointness and complete coverage.",
+          "hypotheses": "Universally quantify h,k ≥ 2 and the two complementary sequences satisfying b₀=1 and aₙ=bₕₙ+bₖₕₙ at every index.",
+          "reviewer": "site-review-tEtbBYnAV57m77oXV4MouBzFnoqwW0-50q79bHno9gE",
+          "scope": "This entry covers the first-sequence recurrence and printed initial terms. The following residue characterization and second-sequence recurrence have independent entries.",
+          "source_statement": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, JIS 24 (2021), Article 21.3.3, §3, printed p. 8, Conjecture 6, first-sequence recurrence and initial terms. Journal PDF SHA-256 6a3960f8265c40450610ace2f1d66dcbc00be8f6ee601d03deee771e47ed37be."
+        },
+        "dependencies": "The journal definition, printed equation, initial terms and recurrence suffice for the target. Bogdanov's 2019 answer gives the special case h=k=2. TrureTuring 0f32282effa807a75103fd2a4049cebab2bf2f71 supplies a fixed-offset block construction for h=k=2. The general solution is locally proved and independently compiled against the frozen target.",
+        "domains": "h,k are integers at least two, encoded by naturals with the stated bounds. Both sequences are indexed by all naturals and take positive integer values.",
+        "evidence": {
+          "audit_sha256": "540a98ec93741631d005798e3f130d60131da5550076515901f72724d4f35c2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e4926c9f4ac59cef1f9dcc418c7f18a7500bd8cce95948541c1b5ce385292cf0"
+        },
+        "nonvacuity": "The independently compiled Solution.lean constructs a complementary pair for all h,k in these domains and proves the formula a(n)=(h(k+1)+1)n+2 when (k+1) divides n and +3 otherwise.",
+        "preparer": "site-publication-282dda613a26632cd3089eebe3a4192362ac0d6e",
+        "reviewer": "site-review-tEtbBYnAV57m77oXV4MouBzFnoqwW0-50q79bHno9gE",
+        "source_sha256": "49b6e8378c69bcdf17d7ef46312a8de09bec9775c53208a2951dda8557433fd9",
+        "target_digest": "05295113cc61ef090ccb62c7a2ad9a666fde25a9c057dee3a5ca5183fb3b30bd"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "282dda613a26632cd3089eebe3a4192362ac0d6e",
         "sha256": "49b6e8378c69bcdf17d7ef46312a8de09bec9775c53208a2951dda8557433fd9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "05295113cc61ef090ccb62c7a2ad9a666fde25a9c057dee3a5ca5183fb3b30bd"
     }
   }

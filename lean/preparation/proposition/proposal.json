@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $h$ and $k$ be integers with $h\\ge 2$ and $k\\ge 2$.",
+      "id": "parameters",
+      "lean_fragment": "∀ (h k : ℕ), 2 ≤ h → 2 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each positive integer occurs in exactly one of the sequences.",
+      "id": "complementary-sequences",
+      "lean_fragment": "a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ n, 0 < a n\n  b_pos : ∀ n, 0 < b n\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $b_0=1$ and $a_n=b_{hn}+b_{khn}$ for every $n\\in\\mathbb N_0$.",
+      "id": "defining-equation",
+      "lean_fragment": "b_zero : b 0 = 1\n  equation : ∀ n, a n = b (h * n) + b (k * h * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a_0=2,\\qquad a_i=ih(k+1)+i+3\\quad(1\\le i\\le k).$$",
+      "id": "printed-seeds",
+      "lean_fragment": "a 0 = 2 ∧\n      (∀ i, 1 ≤ i → i ≤ k → a i = i * h * (k + 1) + i + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a_n=a_{n-1}+a_{n-k-1}-a_{n-k-2}\\qquad(n\\ge k+2).$$",
+      "id": "first-sequence-recurrence",
+      "lean_fragment": "(∀ n, a (n + k + 2) + a n = a (n + k + 1) + a (n + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-282dda613a26632cd3089eebe3a4192362ac0d6e",
+  "reading": {
+    "en": {
+      "contribution": "The target states the printed initial terms and the all-defined-index recurrence for every increasing complementary solution of aₙ=bₕₙ+bₖₕₙ with b₀=1.",
+      "credit": "Clark Kimberling and Peter J. C. Moses, Journal of Integer Sequences 24 (2021), Article 21.3.3, §3, p. 8. Their Theorem 3 and Corollary 5 supply the case h=k=2, also given by Ilya Bogdanov in 2019. TrureTuring's pinned fixed-offset proof includes the special case. The present local Lean proof establishes the general first-sequence recurrence.",
+      "motivation": "Conjecture 6 generalizes the recurrence in Corollary 5 from h=k=2 to every h,k≥2. The first-sequence data in Table 2 suggest the same periodic gap pattern.",
+      "statement": "Show that the first sequence $a$ has the printed initial terms\n\n$$a_0=2,\\qquad a_i=ih(k+1)+i+3\\quad(1\\le i\\le k).$$\n\nIt satisfies the following recurrence at every index for which all subscripts are defined.\n\n$$a_n=a_{n-1}+a_{n-k-1}-a_{n-k-2}\\qquad(n\\ge k+2).$$\n\nThe printed list ends at $a_k$. The defining complementary equation determines $a_{k+1}$.",
+      "title": "Kimberling–Moses Conjecture 6 on the recurrence for the first complementary sequence"
+    },
+    "zh": {
+      "contribution": "冻结命题对所有满足原互补等式与 b₀=1 的严格递增互补序列，陈述原文初值和所有下标有定义时的递推。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses 在 2021 年 Journal of Integer Sequences 第 24 卷文章 21.3.3 第 3 节第 8 页提出猜想 6。定理 3 与推论 5 证明 h=k=2 的特例，Ilya Bogdanov 于 2019 年给出该特例显式公式。TrureTuring 固定版本的偏移比较证明包含该特例。本次本地 Lean 证明覆盖一般参数。",
+      "motivation": "猜想 6 将推论 5 中 h=k=2 的递推推广到所有 h,k≥2。表 2 提示第一条互补序列的相邻差具有周期规律。",
+      "statement": "证明第一条序列 $a$ 具有论文所列初值。\n\n$$a_0=2,\\qquad a_i=ih(k+1)+i+3\\quad(1\\le i\\le k).$$\n\n在两侧下标均有定义的每个位置，序列 $a$ 满足下式。\n\n$$a_n=a_{n-1}+a_{n-k-1}-a_{n-k-2}\\qquad(n\\ge k+2).$$\n\n论文只列到 $a_k$。$a_{k+1}$ 由定义互补序列的等式确定。",
+      "title": "Kimberling–Moses 猜想 6 中第一条互补序列的递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-205744-E8F0-kimberling-moses-conjecture-6-a-recurrence",
+  "review_scope": {
+    "boundary_cases": "The index k+2 is the first at which the printed recurrence has four defined terms. The unlisted seed a_(k+1) is derived from complementarity. Theorem 3 and Corollary 5 give the h=k=2 specialization.",
+    "correspondence": {
+      "conclusion": "The initial terms a₀=2 and aᵢ=ih(k+1)+i+3 for 1≤i≤k accompany the recurrence aₙ=aₙ₋₁+aₙ₋ₖ₋₁−aₙ₋ₖ₋₂ for n≥k+2.",
+      "correspondence": "The algebraic rewrite at n+k+2 loses no defined index and avoids truncated natural subtraction. The seed formula interpolates exactly the displayed list.",
+      "definitions": "Section 1 specifies increasing enumerations of complementary positive-integer subsets with zero-based indices. Solution expresses their positive values, strict orders, disjointness and complete coverage.",
+      "hypotheses": "Universally quantify h,k ≥ 2 and the two complementary sequences satisfying b₀=1 and aₙ=bₕₙ+bₖₕₙ at every index.",
+      "reviewer": "site-review-tEtbBYnAV57m77oXV4MouBzFnoqwW0-50q79bHno9gE",
+      "scope": "This entry covers the first-sequence recurrence and printed initial terms. The following residue characterization and second-sequence recurrence have independent entries.",
+      "source_statement": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, JIS 24 (2021), Article 21.3.3, §3, printed p. 8, Conjecture 6, first-sequence recurrence and initial terms. Journal PDF SHA-256 6a3960f8265c40450610ace2f1d66dcbc00be8f6ee601d03deee771e47ed37be."
+    },
+    "dependencies": "The journal definition, printed equation, initial terms and recurrence suffice for the target. Bogdanov's 2019 answer gives the special case h=k=2. TrureTuring 0f32282effa807a75103fd2a4049cebab2bf2f71 supplies a fixed-offset block construction for h=k=2. The general solution is locally proved and independently compiled against the frozen target.",
+    "domains": "h,k are integers at least two, encoded by naturals with the stated bounds. Both sequences are indexed by all naturals and take positive integer values.",
+    "nonvacuity": "The independently compiled Solution.lean constructs a complementary pair for all h,k in these domains and proves the formula a(n)=(h(k+1)+1)n+2 when (k+1) divides n and +3 otherwise.",
+    "preparer": "site-publication-282dda613a26632cd3089eebe3a4192362ac0d6e",
+    "reviewer": "site-review-tEtbBYnAV57m77oXV4MouBzFnoqwW0-50q79bHno9gE",
+    "source_sha256": "49b6e8378c69bcdf17d7ef46312a8de09bec9775c53208a2951dda8557433fd9",
+    "target_digest": "05295113cc61ef090ccb62c7a2ad9a666fde25a9c057dee3a5ca5183fb3b30bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "§3, Conjecture 6, printed p. 8, the displayed recurrence and initial terms for a.",
+    "path": "README.md",
+    "prior_credit": "Kimberling and Moses posed the recurrence and printed seeds for general h,k. Their Theorem 3 and Corollary 5 prove the h = k = 2 case. Bogdanov's 2019 answer gives the explicit first sequence in that case. TrureTuring later formalized the offset-zero construction at h = k = 2 as part of its proofs of Conjectures 14–16. A full Lean proof for general h,k accompanies this submission.",
+    "revision": "282dda613a26632cd3089eebe3a4192362ac0d6e",
+    "sha256": "49b6e8378c69bcdf17d7ef46312a8de09bec9775c53208a2951dda8557433fd9"
+  },
+  "source_digest": "49b6e8378c69bcdf17d7ef46312a8de09bec9775c53208a2951dda8557433fd9",
+  "sources": {
+    "README.md": {
+      "sha256": "49b6e8378c69bcdf17d7ef46312a8de09bec9775c53208a2951dda8557433fd9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Monotone.Basic\n\n/-- Zero-indexed increasing enumerations of a partition of the positive integers,\nwith the complementary equation from Conjecture 6. -/\nstructure KimberlingMosesARecurrence.Solution (h k : ℕ) (a b : ℕ → ℕ) : Prop where\n  a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ n, 0 < a n\n  b_pos : ∀ n, 0 < b n\n  disjoint : ∀ i j, a i ≠ b j\n  covers : ∀ x, 0 < x → (∃ i, a i = x) ∨ (∃ j, b j = x)\n  b_zero : b 0 = 1\n  equation : ∀ n, a n = b (h * n) + b (k * h * n)\n\n/-- Kimberling–Moses Conjecture 6, §3, p. 8, the recurrence and printed initial terms for a.\nThe additive equality is the printed recurrence at index n + k + 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (h k : ℕ), 2 ≤ h → 2 ≤ k →\n    ∀ (a b : ℕ → ℕ), KimberlingMosesARecurrence.Solution h k a b →\n      a 0 = 2 ∧\n      (∀ i, 1 ≤ i → i ≤ k → a i = i * h * (k + 1) + i + 3) ∧\n      (∀ n, a (n + k + 2) + a n = a (n + k + 1) + a (n + 1))\n",
+    "state": "preparing",
+    "target_digest": "05295113cc61ef090ccb62c7a2ad9a666fde25a9c057dee3a5ca5183fb3b30bd"
+  },
+  "target_id": "proposition"
+}
