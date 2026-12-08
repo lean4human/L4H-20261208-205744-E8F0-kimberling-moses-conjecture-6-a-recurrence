@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inclusion of 2 in each domain is confirmed by Table 2.",
+      "clause": "parameters",
+      "conclusion": "All admissible pairs h,k are covered.",
+      "definitions": "Every integer at least two has its unique natural-number representation.",
+      "dependencies": "Section 3, p. 8, Conjecture 6.",
+      "hypotheses": "The two inequalities agree with the printed conjecture.",
+      "nonvacuity": "The block construction exists for every admissible pair.",
+      "quantifiers": "Both parameters are universally quantified.",
+      "scope_and_credit": "Kimberling and Moses posed the general parameter assertion in 2021.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is allowed and value zero excluded.",
+      "clause": "complementary-sequences",
+      "conclusion": "The sequences are exactly the mathematical objects in the source.",
+      "definitions": "Strict monotonicity, positivity, disjointness and coverage express the increasing enumerations of complementary subsets of N.",
+      "dependencies": "Section 1, p. 2, and Conjecture 6, p. 8.",
+      "hypotheses": "The six constraints apply together to the same pair.",
+      "nonvacuity": "The verified block_solution constructs the two infinite enumerations.",
+      "quantifiers": "Both functions have domain ℕ, and coverage is over every positive integer.",
+      "scope_and_credit": "The common definitions are retained for all three independent clauses of Conjecture 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both right-hand indices equal zero.",
+      "clause": "defining-equation",
+      "conclusion": "The defining equation determines a_0=2 and the qualifying pair.",
+      "definitions": "Natural multiplication gives hn and khn exactly.",
+      "dependencies": "Section 3, p. 8, displayed equation and initial b term.",
+      "hypotheses": "The second sequence starts at 1 and the equation uses the same complementary pair.",
+      "nonvacuity": "block_equation and block_solution verify existence. unique_a identifies the first sequence for every solution.",
+      "quantifiers": "The defining equation holds at every natural index.",
+      "scope_and_credit": "The zero additive shift and both variable parameters reproduce the original equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed list ends at k. The actual additional seed at k+1 is (h(k+1)+1)(k+1)+2, independently verified from the defining equation.",
+      "clause": "printed-seeds",
+      "conclusion": "The seed at i=1 gives h(k+1)+4 and at i=2 gives 2h(k+1)+5. The seed at i=k gives kh(k+1)+k+3.",
+      "definitions": "The formula is the arithmetic progression displayed in the source for the nonzero printed seeds.",
+      "dependencies": "Section 3, p. 8, Conjecture 6 and Table 2.",
+      "hypotheses": "All hypotheses on h,k and the complementary pair remain in force.",
+      "nonvacuity": "The verified a_formula proves every printed seed and extra_seed proves the unlisted one.",
+      "quantifiers": "The initial term is at index zero. The remaining assertion quantifies every integer i from 1 through k.",
+      "scope_and_credit": "The general formula extends the h=k=2 case in Theorem 3 and Corollary 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first valid original index is k+2. At k+1 a negative index would occur. In Table 2 at h=3,k=2 the actual a_3 is 32 and a_4=43 follows from 32+13−2.",
+      "clause": "first-sequence-recurrence",
+      "conclusion": "The first-sequence gaps have period k+1. The stated recurrence and seeds are proved by the explicit a_formula.",
+      "definitions": "Moving the subtraction term across the equality yields the additive version. Verified.lean proves equivalence using integer subtraction and guarded original indices.",
+      "dependencies": "Section 3, p. 8, Conjecture 6 and Table 2. The h=k=2 recurrence is stated in Corollary 5 on p. 7.",
+      "hypotheses": "The recurrence is universally asserted for every admissible complementary pair and every defined index.",
+      "nonvacuity": "The independently compiled block construction proves existence as well as wishpool_solution, avoiding vacuity.",
+      "quantifiers": "The shifted natural index ranges over all n ≥ 0, hence the original index ranges over all indices ≥ k+2.",
+      "scope_and_credit": "The adjacent residue-class characterization and b recurrence belong to distinct registered questions. The full general first-sequence theorem is established by the submitted local proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e4926c9f4ac59cef1f9dcc418c7f18a7500bd8cce95948541c1b5ce385292cf0",
+  "repository": "lean4human/L4H-20261208-205744-E8F0-kimberling-moses-conjecture-6-a-recurrence",
+  "reviewer_operation": "site-review-tEtbBYnAV57m77oXV4MouBzFnoqwW0-50q79bHno9gE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal PDF, both publication languages, frozen manuscript and frozen Lean target agree for the first-sequence recurrence and printed seeds of Conjecture 6. The two integer parameters are at least two, both sequences are positive and strictly increasing, they partition the positive integers, and their defining equation and b₀=1 are exact. The shift by k+2 is an equivalent arithmetic rewrite at every defined original index. The printed initial list omits a_(k+1), which the full complementary equation determines. The other two assertions are independently registered. The complete local proof compiles against the frozen Target.lean using Lean 4.35.0, proves existence and the general formula, and depends only on standard axioms.",
+  "source_digest": "49b6e8378c69bcdf17d7ef46312a8de09bec9775c53208a2951dda8557433fd9",
+  "target_id": "proposition"
+}
